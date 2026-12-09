@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Presença Diária | COMMIT</title><link href="style.css" rel="stylesheet"/><style>
+.share-verse{display:block;margin:18px auto 4px;padding:11px 22px;border:1px solid #87977d;border-radius:999px;background:transparent;color:#52694d;font:inherit;cursor:pointer;transition:background .2s ease}
+.share-verse:hover,.share-verse:focus-visible{background:#eef2e9}
+.share-feedback{text-align:center;font-size:.85rem;color:#52694d;min-height:1.2em;margin:5px 0 0}
+.menfis-signature{text-align:center;margin:24px auto 14px;font-size:.83rem;letter-spacing:.03em;color:#788675}
+
+/* Título ilustrado: identidade visual das canecas */
+.titulo-projeto{display:block;width:min(100%,440px);height:auto;margin:0 auto 14px;object-fit:contain;}
+@media(max-width:480px){.titulo-projeto{width:min(100%,340px);margin-bottom:12px;}}
+</style><style>
+/* Ajuste visual do cabeçalho: não altera calendário ou versículos. */
+header .site-logo {display:block;width:min(100%, 310px);height:auto;margin:0 auto 12px;object-fit:contain;}
+header h1 {font-size:clamp(1.45rem, 4.6vw, 2.05rem) !important;line-height:1.2 !important;margin:8px auto 10px !important;font-weight:500;}
+header .intro {font-size:clamp(.95rem, 3vw, 1.08rem);line-height:1.45;margin:0 auto 22px;}
+@media(max-width:600px){header .site-logo{width:min(70vw,255px);margin-bottom:8px;}header h1{font-size:1.55rem !important;line-height:1.17 !important;margin:4px auto 8px !important;}header .intro{font-size:.96rem;margin-bottom:18px;}}
+/* Subtítulo em uma linha, centralizado inclusive no celular. */
+header h1 {white-space:nowrap;text-align:center;font-size:clamp(1rem, 3.6vw, 1.8rem) !important;}
+@media(max-width:600px){header h1{font-size:clamp(1.05rem, 5.8vw, 1.45rem) !important;letter-spacing:-.035em;}}
+</style><style>
+/* Identidade COMMIT — coleção Presença Diária */
+.commit-header { text-align:center; margin: 0 auto 28px; }
+.commit-header h1 {
+  color:#596044; font-family: Georgia, "Times New Roman", serif;
+  font-size:clamp(2rem, 7vw, 3rem); font-weight:500;
+  line-height:1.12; margin:0 auto 7px; letter-spacing:-.035em;
+}
+.commit-header .collection-tagline {
+  color:#8a806d; font-family: Georgia, "Times New Roman", serif;
+  font-style:italic; font-size:clamp(.9rem, 2.8vw, 1.05rem);
+  margin:0 auto 23px; line-height:1.4;
+}
+.commit-header .project-title {
+  color:#665e4d; font-size:clamp(1.1rem, 3.8vw, 1.45rem);
+  font-weight:500; letter-spacing:.13em; margin:0 auto 7px;
+}
+.commit-header .intro {
+  color:#756f63; font-size:clamp(.92rem, 2.8vw, 1.03rem);
+  line-height:1.45; margin:0 auto 0;
+}
+.commit-signature {
+  text-align:center; margin:24px auto 14px; color:#788675;
+  font-size:.83rem; letter-spacing:.03em; line-height:1.7;
+}
+.commit-signature strong { display:block; color:#596044; letter-spacing:.16em; font-size:.95rem; }
+</style></head><body><main class="shell"><header class="commit-header">
+  <h1>Presença Diária</h1>
+  <p class="collection-tagline">Fé que floresce em cada detalhe.</p>
+  <p class="project-title">365 DIAS COM DEUS</p>
+  <p class="intro">Uma palavra para cada dia.</p>
+</header><section class="card"><p class="date" id="dateLabel"></p><div class="rule"></div><blockquote id="verse"></blockquote><p class="ref" id="ref"></p><a aria-label="Ler esta passagem na tradução NAA na YouVersion" class="naa-link" href="https://www.bible.com/pt/versions/1840-naa-nova-almeida-atualizada" id="naaLink" rel="noopener noreferrer" target="_blank">Ler na versão NAA ↗</a><button class="share-verse" id="shareVerse" type="button">↗ Compartilhar versículo</button><p aria-live="polite" class="share-feedback" id="shareFeedback" role="status"></p><div class="rule"></div><p class="blessing">Que esta palavra acompanhe o seu dia.</p></section><nav><button id="prev">←</button><button id="today">Hoje</button><button id="next">→</button></nav><button class="choose" id="choose">Escolher outra data</button><input hidden="" id="picker" type="date"/><footer><p class="commit-signature"><strong>COMMIT</strong>Consagre. Confie. Caminhe. · Provérbios 16:3</p><details><summary>Créditos</summary><p>Textos bíblicos: Bíblia Livre, edição de fevereiro de 2018, por Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR). Fonte: sites.google.com/site/biblialivre. Adaptação: seleção de passagens e organização por data.</p></details></footer></main><script src="versiculos.js"></script><script src="script.js"></script><script>
+(function () {
+  const shareButton = document.getElementById('shareVerse');
+  const feedback = document.getElementById('shareFeedback');
+  if (!shareButton) return;
+  shareButton.addEventListener('click', async function () {
+    const verse = (document.getElementById('verse')?.innerText || '').trim();
+    const reference = (document.getElementById('ref')?.innerText || '').trim();
+    const date = (document.getElementById('dateLabel')?.innerText || '').trim();
+    if (!verse) { feedback.textContent = 'Aguarde o versículo carregar para compartilhar.'; return; }
+    const text = ['Presença Diária · COMMIT', date, '“' + verse + '”', reference, 'Leia o versículo do dia: ' + window.location.href.split('#')[0]].filter(Boolean).join('\n\n');
+    feedback.textContent = '';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Presença Diária | COMMIT', text: text }); return; }
+      catch (error) { if (error.name === 'AbortError') return; }
+    }
+    // Fallback: copiar a mensagem, inclusive em navegadores sem compartilhamento nativo.
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard indisponível');
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'Versículo copiado! Agora é só colar no WhatsApp ou onde desejar.';
+    } catch (error) {
+      const whatsapp = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+      window.open(whatsapp, '_blank', 'noopener,noreferrer');
+      feedback.textContent = 'Abrindo o WhatsApp para compartilhar.';
+    }
+  });
+})();
+</script></body></html>
